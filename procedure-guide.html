@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>進め方の手順書 | AI-DDD</title>
+<meta name="description" content="工程ごとに、誰が・何を・どの順で・何ができたら次へ">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="index.html">AI-<span>DDD</span></a><nav><a href="index.html">ホーム</a><a href="index.html#level-1">はじめて知る</a><a href="index.html#level-2">使ってみる</a><a href="index.html#level-3">深く使う・導入する</a></nav></div></header>
+<main>
+<span class="level">レベル 2：使ってみる</span><h1 class="page">進め方の手順書</h1><p class="source">もとにした文書: docs/procedure-guide.md</p><article><blockquote><p>AI-DDD でプロジェクトを始めから終わりまで進める手順を、工程ごとに作業の順で書いた文書です（#54）。決まりの正本は lifecycle.md と各プロジェクトの <code>AGENTS.md</code> で、この手順書はそれを作業の順に並べたものです。新しい決まりは書きません。lifecycle.md を直したら、同じ作業のまとまりでこの手順書も直します（自動テスト <code>tests/test_procedure_guide.py</code> が、lifecycle.md の「出口」とこの手順書の「次へ進む条件」が同じかを確かめます）。</p></blockquote>
+<h2 id="はじめに">はじめに</h2>
+<h3 id="使えるプロジェクト">使えるプロジェクト</h3>
+<p>AI-DDD は開発のためだけのものではありません。工程と止まる場所はどの種類でも同じで、⑥ 設計・⑧ 製造・⑨ テスト・⑩ 結果反映で作るものだけが違います。</p>
+<div class="table-wrap"><table><thead><tr><th>種類</th><th>例</th><th>作るもの</th></tr></thead><tbody>
+<tr><td>開発</td><td>業務システム、Web サービス、アプリ</td><td>プログラム、画面、データ</td></tr>
+<tr><td>定義</td><td>ai-ddd 自体（AI-DDD の決まり・雛形・点検を定義する）、社内の標準づくり</td><td>決まりの文書、雛形、点検の仕組み</td></tr>
+<tr><td>記事・教材</td><td>広報の記事、研修の教材</td><td>原稿、教材、共有ページ</td></tr>
+</tbody></table></div>
+<p>技術は固定しません。開発で使える技術の範囲は ai-ddd-standards.md の 3 節にあります。</p>
+<h3 id="読み方">読み方</h3>
+<ul><li>
+各工程の節は、同じ 7 つの項目（<strong>誰が・始める条件・読むもの・手順・使う雛形・作るものと置き場所・次へ進む条件</strong>）で書きます。
+</li><li>
+「ユーザー」は判断する人（発注者や自分）、「AI」は作業する AI です。
+</li><li>
+道具の名前（Claude Code、Codex、GitHub など）は、手順の本文では役目で書き、今使っている道具は最後の「<a href="#道具の例">道具の例</a>」にまとめます。
+</li></ul>
+<h2 id="全体の流れ">全体の流れ</h2>
+<div class="table-wrap"><table><thead><tr><th>工程</th><th>誰が</th><th>主に作るもの</th><th>次へ進む条件</th><th>止まる</th></tr></thead><tbody>
+<tr><td><a href="#bootstrap">Bootstrap</a></td><td>AI（リポジトリを作る前に 1 回だけユーザーの了解）</td><td>AGENTS.md、CLAUDE.md、フック、docs の骨格、リポジトリ</td><td>docs の骨格とリポジトリがある</td><td>—</td></tr>
+<tr><td>① 要求の整理</td><td>ユーザーが話し、AI が記録</td><td>要求の一覧、Issue</td><td>合図「以上」</td><td>合図</td></tr>
+<tr><td>② 要件抽出</td><td>AI</td><td>要件の候補、業務の工程</td><td>要件の候補の一覧</td><td>—</td></tr>
+<tr><td>③ 調査</td><td>AI</td><td>調査の記録</td><td>判断に必要な事実</td><td>—</td></tr>
+<tr><td>④ 分析</td><td>AI</td><td>要件の案、業務フローの案</td><td>要件の案</td><td>—</td></tr>
+<tr><td>⑤ 要件定義</td><td>AI が案を示し、ユーザーが判断</td><td>要件定義、業務フロー、ユースケース一覧</td><td>ユーザーの判断</td><td><strong>A</strong></td></tr>
+<tr><td>⑥ 設計</td><td>AI</td><td>設計、テスト計画、運用仕様</td><td>設計がそろう</td><td>—</td></tr>
+<tr><td>⑦ 課題分割・Issue化</td><td>AI が分け、ユーザーが確認</td><td>作業ごとの Issue、順番、スケジュール</td><td>ユーザーの確認</td><td><strong>B</strong></td></tr>
+<tr><td>⑧ 製造</td><td>AI</td><td>作ったもの、照合の記録</td><td>Issue がすべて終わる</td><td>—</td></tr>
+<tr><td>⑨ テスト</td><td>AI が確かめ、ユーザーが確認</td><td>テストの記録</td><td>ユーザーの確認</td><td><strong>C</strong></td></tr>
+<tr><td>⑩ 結果反映</td><td>AI</td><td>docs と成果物の同期、進捗</td><td>現在地を復元できる</td><td>—</td></tr>
+</tbody></table></div>
+<p>止まる場所で聞くときの手順（A・B・C で共通）:</p>
+<ol><li>
+判断が要ることを docs（要件・設計・テストの記録）に書き、コミットする。
+</li><li>
+<code>.ai-ddd/awaiting</code> に印を置く（例: <code>A #54</code>）。
+</li><li>
+判断を 1 つずつ、はい／いいえで答えられる形で聞く。要求から明らかなことは聞かない。文章では分かりにくいもの（表、画面、流れ）は共有ページで見せる。
+</li><li>
+答えをその場で docs に記録し、すぐ次の 1 問を出す。
+</li><li>
+すべて答えが出たら、進捗を更新し、次の工程へ進む。ユーザーの「はい」だけで進み、「以上」を重ねて求めない。
+</li></ol>
+<h2 id="bootstrap">Bootstrap</h2>
+<ul><li>
+<strong>誰が</strong>: AI。GitHub のリポジトリを作る前だけ、ユーザーに 1 回はい／いいえで聞く（止まる場所ではないので印は置かない）。
+</li><li>
+<strong>始める条件</strong>: 新しいプロジェクトを始めると決めた。
+</li><li>
+<strong>読むもの</strong>: ai-ddd の <a href="reading-guide.html">README.md</a>、docs/README.md、bootstrap-flow.md、templates/。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+プロジェクトのディレクトリを作る。
+</li><li>
+親の ai-ddd を AI に読ませる。
+</li><li>
+<code>AGENTS.md</code>（共通部分は書き換えずに写す）、<code>CLAUDE.md</code>（<code>@AGENTS.md</code> で取り込む）、フック（<code>.ai-ddd/hooks/</code>）を置く。
+</li><li>
+初期 docs（docs/README、プロジェクトの概要、要件の置き場所、進捗、改善の記録）を雛形から作る。
+</li><li>
+品質ゲート（<code>docs/development-rules.md</code> の主なコマンド）を決める。
+</li><li>
+コミットし、リポジトリを作る了解を 1 回取って、非公開で作って push する（bootstrap-flow.md の手順 3）。
+</li><li>
+新しいセッションで、AI が AGENTS.md を読んでいることを確かめる。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: agents-md-template.md、claude-md-template.md、hooks/、project-docs-template
+</li><li>
+<strong>作るものと置き場所</strong>: <code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>.ai-ddd/hooks/</code>、<code>docs/</code>（README.md、project-overview.md、progress-status.md、improvement-log.md）、GitHub のリポジトリ
+</li><li>
+<strong>次へ進む条件</strong>: 出口: AIが次に読み直しても状況を復元できるdocs骨格がそろっている。① の Issue 登録と CI に使う GitHub のリポジトリがある。
+</li></ul>
+<h2 id="①-要求の整理">① 要求の整理</h2>
+<ul><li>
+<strong>誰が</strong>: ユーザーが要求を話し、AI が記録する。
+</li><li>
+<strong>始める条件</strong>: ユーザーが新しい要求を伝えた（何通に分かれてもよい）。
+</li><li>
+<strong>読むもの</strong>: <code>docs/progress-status.md</code>、関係する既存の要求・要件・成果物（作業中のプロジェクトと、要求から明らかに関係する既存プロジェクト）。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+質問する前に、関係する既存の成果物と進捗を探す。
+</li><li>
+要求の一覧を作り、ユーザーの言葉をそのまま書き、AI の受け取り方を横に並べる。見つけた既存の成果物も書く。
+</li><li>
+進め方（通常／速さ優先）を目的から選び、要求の一覧の冒頭に 1 行で書く。
+</li><li>
+Issue を作り、要求の一覧をコミットする。
+</li><li>
+受け取り方を短く返し、続けて要求があれば聞く。この間は、保存・回答・質問だけをし、実装や変更はしない。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: requests-template.md、issue-template.md
+</li><li>
+<strong>作るものと置き場所</strong>: <code>docs/requests/&lt;名前&gt;-&lt;日付&gt;.md</code>、Issue
+</li><li>
+<strong>次へ進む条件</strong>: 出口: ユーザーが合図「以上」を出す。
+</li></ul>
+<h2 id="②-要件抽出">② 要件抽出</h2>
+<ul><li>
+<strong>誰が</strong>: AI（止まらずに進める）。
+</li><li>
+<strong>始める条件</strong>: 合図「以上」。
+</li><li>
+<strong>読むもの</strong>: 要求の一覧、ユーザーから受けた資料（会議メモ、録音の書き起こし、既存の業務資料など）。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+要求の一覧の状態を「以上済み」にする。
+</li><li>
+要求と資料から、要件の候補・制約・用語を取り出し、元の要求と対応させる。
+</li><li>
+業務をシステム化する開発では、業務の工程（誰が、何をもとに、何をして、何ができるか）を取り出す。
+</li><li>
+曖昧な点・矛盾した点は、見つけた時点で Q&amp;A に書く。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: critical-design-qa-template.md
+</li><li>
+<strong>作るものと置き場所</strong>: 要件の文書の「② 要件抽出」（<code>docs/requirements/</code> など、プロジェクトの要件の置き場所）
+</li><li>
+<strong>次へ進む条件</strong>: 出口: 要件の候補の一覧ができている。
+</li></ul>
+<h2 id="③-調査">③ 調査</h2>
+<ul><li>
+<strong>誰が</strong>: AI。
+</li><li>
+<strong>始める条件</strong>: 要件の候補の一覧がある。
+</li><li>
+<strong>読むもの</strong>: 既存の docs・コード・記録、公式ドキュメント。外部の資料は検証してから使う。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+判断に必要な事実を挙げる。
+</li><li>
+調べる（既存プロジェクトは読み取りだけ）。
+</li><li>
+分かったことを、出どころと日付つきで書く。推測は事実と分けて書く。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: —
+</li><li>
+<strong>作るものと置き場所</strong>: 要件の文書の「③ 調査」
+</li><li>
+<strong>次へ進む条件</strong>: 出口: 判断に必要な事実がそろっている。
+</li></ul>
+<h2 id="④-分析">④ 分析</h2>
+<ul><li>
+<strong>誰が</strong>: AI。
+</li><li>
+<strong>始める条件</strong>: 判断に必要な事実がそろった。
+</li><li>
+<strong>読むもの</strong>: ② と ③ の記録。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+要求と事実の差、原因、選択肢と理由を整理する。
+</li><li>
+要求ごとに、要件にするか、どういう形にするかの案を作る。
+</li><li>
+業務をシステム化する開発では、業務フローの案を作る（工程ごとに担当とシステム化の対象: 対象／対象外／未決）。
+</li><li>
+ユーザーの判断が要ること（選択肢があること、要求にないこと）を、止まる場所 A で聞く問いとして並べる。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: <a href="templates.html">business-flows-template.md</a>
+</li><li>
+<strong>作るものと置き場所</strong>: 要件の文書の「④ 分析」「要件（案）」、<code>docs/requirements/business-flows.md</code>（業務フロー）
+</li><li>
+<strong>次へ進む条件</strong>: 出口: 要件の案ができている。
+</li></ul>
+<h2 id="⑤-要件定義">⑤ 要件定義</h2>
+<ul><li>
+<strong>誰が</strong>: AI が案を示し、ユーザーが判断する。
+</li><li>
+<strong>始める条件</strong>: 要件の案がある。
+</li><li>
+<strong>読むもの</strong>: 要件の案、業務フローの案。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+要件定義の土台（背景、目的、対象と利用者、範囲、達成の基準、前提と制約、構成要素）を書き、要件ごとに、元の要求、理由、確かめ方を書く。
+</li><li>
+業務をシステム化する開発では、システム化の対象の工程からユースケース一覧を作る（図は任意）。しないプロジェクトは要件定義に「ユースケース一覧: 対象外（理由）」と書く。
+</li><li>
+「止まる場所で聞くときの手順」で、判断を 1 つずつ聞く（印 <code>A #番号</code>）。
+</li><li>
+答えを記録して要件を確定し、要件定義の正本に足す。
+</li><li>
+要件定義の共有ページを同期し、進捗を更新して、コミットする。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: requirements-definition-template.md、<a href="templates.html">use-cases-template.md</a>、decision-record-template.md、client-status-template.md
+</li><li>
+<strong>作るものと置き場所</strong>: 要件定義（<code>docs/requirements/</code>）、<code>docs/requirements/use-cases.md</code>、判断の記録、お客様向けの開発状況
+</li><li>
+<strong>次へ進む条件</strong>: 出口: ユーザーが要件・業務フロー・ユースケース一覧を判断した（止まる場所A）。
+</li></ul>
+<h2 id="⑥-設計">⑥ 設計</h2>
+<ul><li>
+<strong>誰が</strong>: AI。
+</li><li>
+<strong>始める条件</strong>: 要件が確定した。
+</li><li>
+<strong>読むもの</strong>: 要件定義、業務フロー、ユースケース一覧、development-process-rules.md、プロジェクトの <code>docs/development-rules.md</code>。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+要件ごとに、どう作るかを決める（下の表）。
+</li><li>
+テスト計画を作る（確かめること、方法: 自動テスト／人手確認／本番確認）。
+</li><li>
+開発では、運用仕様（誰が、どの画面で、どういう流れで使うか）を、確定した業務フローとユースケース一覧から作り、利用者向けマニュアルの初版を作る。
+</li><li>
+決まっていないことを Q&amp;A に書き、解消する。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: critical-design-qa-template.md
+</li><li>
+<strong>作るものと置き場所</strong>: 設計の文書、テスト計画
+</li></ul>
+<div class="table-wrap"><table><thead><tr><th>種類</th><th>設計で決めるもの</th></tr></thead><tbody>
+<tr><td>開発</td><td>データモデル、API、画面と画面の流れ、運用仕様、利用者向けマニュアルの初版、テスト計画</td></tr>
+<tr><td>定義</td><td>どの文書のどこに何を書くか、雛形の節と列、点検の仕組み、テスト計画（例: ai-ddd の #53 の D1〜D4）</td></tr>
+<tr><td>記事・教材</td><td>構成（段・章）、読者、もとにする docs、確かめ方</td></tr>
+</tbody></table></div>
+<ul><li>
+<strong>次へ進む条件</strong>: 出口: 設計がそろっている。
+</li></ul>
+<h2 id="⑦-課題分割-issue化">⑦ 課題分割・Issue化</h2>
+<ul><li>
+<strong>誰が</strong>: AI が分け、ユーザーが確認する。
+</li><li>
+<strong>始める条件</strong>: 設計がそろった。
+</li><li>
+<strong>読むもの</strong>: 設計、テスト計画。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+設計を、受け入れ条件と確認方法を持つ作業単位に分ける。
+</li><li>
+Issue に登録する。
+</li><li>
+依存関係、実行の順番、スケジュールを決める。スケジュールは、タスク（Issue・順）ごとに予定（開始・終了の時刻）と依存を <code>docs/schedule.md</code> に書き、この最初の予定を「基準の予定」として残す（書き換えない）。
+</li><li>
+「止まる場所で聞くときの手順」で、設計と課題分割を確認してもらう（印 <code>B #番号</code>）。画面や流れは共有ページで見せる。
+</li><li>
+答えを記録し、進捗と Issue のコメントを更新して、コミットする。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: issue-breakdown-stages-template.md、issue-template.md、traceability-template.md、schedule-template.md
+</li><li>
+<strong>作るものと置き場所</strong>: 設計の文書の「⑦ 課題分割」、Issue、スケジュール（<code>docs/schedule.md</code>）
+</li><li>
+<strong>次へ進む条件</strong>: 出口: ユーザーが設計と課題分割を確認した（止まる場所B）。
+</li></ul>
+<h2 id="⑧-製造">⑧ 製造</h2>
+<ul><li>
+<strong>誰が</strong>: AI。
+</li><li>
+<strong>始める条件</strong>: 設計と課題分割を確認した。
+</li><li>
+<strong>読むもの</strong>: 設計、Issue、<code>docs/development-rules.md</code>。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+Issue の順番どおりに作る。成果物の生成を docs より先にしない。
+</li><li>
+作りながら分かったことは、その場で docs に書く。前の工程の docs と食い違ったら、前の工程に戻って直す。
+</li><li>
+品質ゲートを通してから、Issue のまとまりごとにコミットする。通らないまま完了にしない。
+</li><li>
+Issue を閉じるときに、作ったものを要件定義と照らし合わせて記録し、進捗を更新する。
+</li><li>
+タスクの開始と終了の実績を <code>docs/schedule.md</code> に記録する。同じ日の中では予定と時刻を比べたりリスケしたりせず、記録するだけにする。日をまたいでずれたら今の予定を立て直し、リスケの記録に残す（予定より早い日に終わったときも前倒しのリスケとして記録する）。
+</li><li>
+同じ種類の失敗が 2 回続いたら、修正を重ねずに止め、現在地を進捗に書いて新しいセッションで再開する。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: traceability-template.md、schedule-template.md
+</li><li>
+<strong>作るものと置き場所</strong>:
+</li></ul>
+<div class="table-wrap"><table><thead><tr><th>種類</th><th>作るもの</th></tr></thead><tbody>
+<tr><td>開発</td><td>プログラム、画面、自動テスト、利用者向けマニュアルの更新。完了が近づいたら商品説明・LP</td></tr>
+<tr><td>定義</td><td>決まりの文書、雛形、点検のスクリプトとそのテスト（例: ai-ddd の #53 の順 1〜3）</td></tr>
+<tr><td>記事・教材</td><td>原稿、教材、確認用の共有ページ</td></tr>
+</tbody></table></div>
+<ul><li>
+<strong>次へ進む条件</strong>: 出口: Issueがすべて終わっている。
+</li></ul>
+<h2 id="⑨-テスト">⑨ テスト</h2>
+<ul><li>
+<strong>誰が</strong>: AI が確かめ、ユーザーが結果を確認する。
+</li><li>
+<strong>始める条件</strong>: Issue がすべて終わった。
+</li><li>
+<strong>読むもの</strong>: テスト計画、要件定義。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+テスト計画どおりに確かめ、自動テスト・人手確認・本番確認を分けて記録する。確かめていないことは、確かめていないと書く。
+</li><li>
+要件ごとに、満たすかを照らし合わせる。
+</li><li>
+共有ページが docs と同期しているかを点検する。
+</li><li>
+要件の状態を「実装済み」にし、要件定義の共有ページを同期する。
+</li><li>
+「止まる場所で聞くときの手順」で、テスト結果を確認してもらう（印 <code>C #番号</code>）。できたものは共有ページで見せる。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: client-status-template.md
+</li><li>
+<strong>作るものと置き場所</strong>: テストの記録
+</li></ul>
+<div class="table-wrap"><table><thead><tr><th>種類</th><th>確かめ方</th></tr></thead><tbody>
+<tr><td>開発</td><td>自動テスト（品質ゲート）、画面の人手確認、本番確認</td></tr>
+<tr><td>定義</td><td>読み合わせ、品質ゲート（docs の健全性・自動テスト・共有ページの照合）、点検（例: ai-ddd の #53 の T1〜T7）</td></tr>
+<tr><td>記事・教材</td><td>読み合わせ、もとにした docs との照合、読み手としてのユーザーの確認</td></tr>
+</tbody></table></div>
+<ul><li>
+<strong>次へ進む条件</strong>: 出口: ユーザーがテスト結果を確認した（止まる場所C）。
+</li></ul>
+<h2 id="⑩-結果反映">⑩ 結果反映</h2>
+<ul><li>
+<strong>誰が</strong>: AI。
+</li><li>
+<strong>始める条件</strong>: テスト結果を確認した。
+</li><li>
+<strong>読むもの</strong>: テストの記録、進捗、共有ページの一覧。
+</li><li>
+<strong>手順</strong>:
+<ol><li>
+要件の状態を「確認済み」にし、要件定義と共有ページを同期する。
+</li><li>
+共有ページの一覧と資料室を docs と照らし、一覧にないページ・docs より古いページがないかを点検する。
+</li><li>
+スケジュールの全体の実績値（基準の予定からの短縮・遅れ、所要時間と短縮の割合、リスケの回数）を <code>docs/schedule.md</code> にまとめる。
+</li><li>
+進捗を更新し、Issue に結果（実績値を含む）を書いて閉じる。
+</li><li>
+速さ優先にしていたら <code>.ai-ddd/pace</code> を消す。
+</li><li>
+未コミットの変更が残っていないことを確かめる。push はユーザーの指示に従う。
+</li></ol>
+</li><li>
+<strong>使う雛形</strong>: operations-runbook-template.md、release-readiness-state-template.md
+</li><li>
+<strong>作るものと置き場所</strong>: 進捗、スケジュールの全体の実績値、共有ページと資料室
+</li></ul>
+<div class="table-wrap"><table><thead><tr><th>種類</th><th>仕上げるもの</th></tr></thead><tbody>
+<tr><td>開発</td><td>利用者向けマニュアル・運用手順書・商品説明・LP の仕上げ、リリースの判断</td></tr>
+<tr><td>定義</td><td>要件定義と資料室の同期、各プロジェクトへの配り方（点検 <code>check_adoption.py</code> で状態を見る）</td></tr>
+<tr><td>記事・教材</td><td>公開の準備（公開・投稿の操作はユーザー）、資料室への掲載</td></tr>
+</tbody></table></div>
+<ul><li>
+<strong>次へ進む条件</strong>: 出口: 次にAIと人が読んでも、実装と運用の現在地を復元できる。
+</li></ul>
+<h2 id="分かれ道">分かれ道</h2>
+<div class="table-wrap"><table><thead><tr><th>場面</th><th>どうするか</th><th>決まりの正本</th></tr></thead><tbody>
+<tr><td>ユーザーが「まって」と言った</td><td>今の作業を止め、① に戻って話を聞く</td><td>lifecycle.md「合図と止まる場所」</td></tr>
+<tr><td>速さが勝負の目的（プロトタイプ、MVP、調査・分析）</td><td>① で速さ優先を選び、<code>.ai-ddd/pace</code> に <code>fast</code> を置く。A・B で止まらず、判断の質問もしない。選ぶところは AI が選び「仮に決めたこと」として docs に並べ、C でまとめて見せる。終わったら <code>.ai-ddd/pace</code> を消す</td><td>lifecycle.md「合図と止まる場所」</td></tr>
+<tr><td>調査・曖昧さの解消・しっかりした設計のどれも要らない（誤字を直すなど）</td><td>② 〜 ⑦ を省き、① の要求をそのまま作業の指示にして ⑧ → ⑨ → ⑩ と進む。止まる場所は置かない。判断がつかなければ聞く</td><td>lifecycle.md「手順を軽くしてよい場合」</td></tr>
+<tr><td>同じ種類のミスが 2 回続いた</td><td>修正を重ねずに止め、現在地を進捗に書いて、新しいセッションで再開する</td><td>lifecycle.md「すべての工程を通して続けること」</td></tr>
+<tr><td>圧縮・時間を空けたあとの再開・AI の切り替え</td><td>進捗 → 進行中の Issue と、その要求・要件・設計の docs → 改善の記録の順に読んで、現在地を取り戻す</td><td>AGENTS.md「作業開始時・圧縮や再開のあとに読むもの」</td></tr>
+</tbody></table></div>
+<h2 id="すべての工程で続けること">すべての工程で続けること</h2>
+<div class="table-wrap"><table><thead><tr><th>続けること</th><th>手順のどこで行うか</th></tr></thead><tbody>
+<tr><td>docs への反映</td><td>どの工程でも、決まったこと・分かったことをその場で書く（⑧ 手順 2）</td></tr>
+<tr><td>Q&amp;A への記録</td><td>曖昧な点・矛盾を見つけた時点（② 手順 4、⑥ 手順 4）</td></tr>
+<tr><td>コミットと品質ゲート</td><td>作業のまとまりごと（① 手順 4、⑤ 手順 5、⑦ 手順 5、⑧ 手順 3）</td></tr>
+<tr><td>共有ページの同期</td><td>docs を直した同じまとまり（⑤ 手順 5、⑨ 手順 3・4、⑩ 手順 1・2）</td></tr>
+<tr><td>進捗の更新</td><td>止まる場所 A・B・C と、Issue を閉じるとき（⑤ 手順 5、⑦ 手順 5、⑧ 手順 4、⑩ 手順 4）</td></tr>
+<tr><td>スケジュールの進捗管理</td><td>⑦ で基準の予定を立て（⑦ 手順 3）、実績とリスケは進捗の更新と同じ時機に記録し（⑧ 手順 5）、⑩ で全体の実績値を結果として記録する（⑩ 手順 3）。同じ日の中は記録するだけで、比べたりリスケしたりしない。開発は主に短縮の実績値、一般のプロジェクトは主に日をまたぐ遅れのリスケ</td></tr>
+<tr><td>Issue へのコメント</td><td>各工程の区切り（⑦ 手順 5、⑩ 手順 4）</td></tr>
+<tr><td>ミスの記録</td><td>ミスが起きたとき。<code>docs/improvement-log.md</code> に書き、直す場所（docs・ルール・仕組み）まで考える（⑧ 手順 6）</td></tr>
+</tbody></table></div>
+<h2 id="道具の例">道具の例</h2>
+<p>手順は役目で書いています。今の AI-DDD で使っている道具は次のとおりです。道具を替えても手順は変えません。</p>
+<div class="table-wrap"><table><thead><tr><th>役目</th><th>今使っている道具</th></tr></thead><tbody>
+<tr><td>作業する AI</td><td>Claude Code、Codex</td></tr>
+<tr><td>もう片方の AI による相互確認</td><td>Claude Code と Codex が互いに（development-process-improvement.md）</td></tr>
+<tr><td>合図と止まる場所を守らせる仕組み</td><td>フック（<code>.ai-ddd/hooks/ai_ddd_hook.py</code>）</td></tr>
+<tr><td>課題の管理</td><td>GitHub Issue（<code>gh</code>）</td></tr>
+<tr><td>リポジトリと CI</td><td>GitHub、GitHub Actions</td></tr>
+<tr><td>共有ページ</td><td>Claude のアーティファクト（artifact-documents.md）</td></tr>
+<tr><td>資料の整理（任意）</td><td>NotebookLM</td></tr>
+</tbody></table></div></article><section class="next"><h2>次に読むもの</h2><p><a href="templates.html">業務フローとユースケース一覧の雛形</a>（レベル 2：使ってみる）<br><span class="source">要件定義で作る、業務フローとユースケース一覧の雛形</span></p></section>
+</main>
+<footer>AI-DDD（AI-Native Document Driven Development）。このサイトは AI-DDD の正本（docs）から作っています。</footer>
+</body>
+</html>

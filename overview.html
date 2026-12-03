@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-DDD の考え方の要点 | AI-DDD</title>
+<meta name="description" content="AI に疑わせる、docs は運転席、など考え方の要点">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="index.html">AI-<span>DDD</span></a><nav><a href="index.html">ホーム</a><a href="index.html#level-1">はじめて知る</a><a href="index.html#level-2">使ってみる</a><a href="index.html#level-3">深く使う・導入する</a></nav></div></header>
+<main>
+<span class="level">レベル 1：はじめて知る</span><h1 class="page">AI-DDD の考え方の要点</h1><p class="source">もとにした文書: docs/overview.md</p><article><h2 id="導入">導入</h2>
+<p>AI-DDD は、AI にコードを書かせるためのテクニックではありません。<br>ドキュメントを開発と運用の正本に据え、AI と人間が同じ前提で動けるようにする方法です。<br>ソフトウェア開発を主な適用例とし、業務改善や決まりの定義、記事・教材など、開発以外の課題解決のプロジェクト推進にも使います（<a href="requirements.html">要件定義</a>の「要件定義の土台」）。</p>
+<p>従来の docs は、あとからまとめる報告書になりがちでした。<br>AI-DDD では、docs は実装を駆動し、進捗を復元し、運用を支え、知見を親基盤へ戻すためのエンジンです。</p>
+<h2 id="要点-1-ai-は-書かせる-だけでなく-疑わせる">要点 1. AI は「書かせる」だけでなく「疑わせる」</h2>
+<p>AI に仕様書を書かせるだけでは、設計品質は上がりません。<br>重要なのは、AI を実装者の視点で動かし、仕様の穴を逆質問させることです。</p>
+<p>例:</p>
+<ul><li>
+この削除ルールで孤立データは残らないか
+</li><li>
+権限エラー時に UI は破綻しないか
+</li><li>
+再送やタイムアウト時に冪等性は保てるか
+</li></ul>
+<p>AI-DDD の価値は、AI に答えを書かせることよりも、<strong>人間が見落とした問いを出させること</strong>にあります。</p>
+<h2 id="要点-2-docs-は成果物ではなく運転席である">要点 2. docs は成果物ではなく運転席である</h2>
+<p>README や <code>docs/</code> は、単なる成果物ではありません。<br>それは次に AI が読む運転席であり、プロジェクトの現実を復元するための操作盤です。</p>
+<p>そのため、docs を最新に保つ行為は「整理整頓」ではなく、AI の精度を維持するための本番運用です。</p>
+<h2 id="要点-3-親-repo-が必要になる">要点 3. 親 repo が必要になる</h2>
+<p>実プロジェクトが増えると、それぞれの docs は成長します。<br>その知見を個別 repo に閉じ込めると、毎回ゼロから同じ判断をやり直すことになります。</p>
+<p>そこで必要になるのが、この <code>ai-ddd</code> のような親 repo です。</p>
+<ul><li>
+新規プロジェクト起動時の bootstrap を担う
+</li><li>
+docs テンプレートを提供する
+</li><li>
+複数プロジェクトの共通パターンを保持する
+</li><li>
+新規プロジェクトの初期docsを一貫して立ち上げる
+</li></ul>
+<h2 id="要点-4-ai-ddd-は-bootstrap-と10の工程で進める">要点 4. AI-DDD は Bootstrap と10の工程で進める</h2>
+<p>最初に <code>Bootstrap</code> でプロジェクトディレクトリと初期docsを整えます。そのあとは、次の10の工程で進めます。</p>
+<pre><code>① 要求の整理 →（合図「以上」）→ ② 要件抽出 → ③ 調査 → ④ 分析 → ⑤ 要件定義【A】
+→ ⑥ 設計 → ⑦ 課題分割・Issue化【B】→ ⑧ 製造 → ⑨ テスト【C】→ ⑩ 結果反映</code></pre>
+<p>要求と要件を区別し、調査と分析を経て要件を決めます。AIは合図「以上」が出るまで実装を始めず、ユーザーの確認で止まるのは A・B・C の3か所だけです。詳細は lifecycle.md を参照してください。</p>
+<h2 id="要点-5-技術は固定しない">要点 5. 技術は固定しない</h2>
+<p>AI-DDD は特定の技術に固定しません。Laravel、Python と Django、Python だけ、React・Next.js、Vue.js、Go、Flutter など、対応する技術の範囲は ai-ddd-standards.md の 3 節にまとめています。範囲にない技術でも使えます。開発だけでなく、決まりを定義するプロジェクトや記事・教材にも使います。</p>
+<h2 id="結論">結論</h2>
+<p>AI-DDD の本質は、コード生成ではなく<strong>知識の再利用システム化</strong>です。<br>親repoから始め、プロジェクトの現在地をdocsで保ち続ける。必要な場合は、生成済みdocsをNotebookLMへ手動インポートして資料を再生成する。この運用により、AI-DDDは単なる説明概念ではなく、実務の開発基盤になります。</p></article><section class="next"><h2>次に読むもの</h2><p><a href="introduction-page.html">AI-DDD 紹介ページ</a>（レベル 1：はじめて知る）<br><span class="source">AI-DDD の紹介と、元になった案件</span></p></section>
+</main>
+<footer>AI-DDD（AI-Native Document Driven Development）。このサイトは AI-DDD の正本（docs）から作っています。</footer>
+</body>
+</html>

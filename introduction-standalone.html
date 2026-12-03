@@ -1,0 +1,162 @@
+<title>AI-DDD 紹介ページ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="AI に開発を任せる前に決めておくこと。文書を正本にして、人と AI が同じ前提で進める開発の進め方 AI-DDD。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: 読み物の 1 段組。冒頭に題名とリード、その下に 10 の工程の帯（止まる場所 A・B・C つき）。立場の 4 段はカード、最後に QR つきの問い合わせ。ai-ddd の共有ページと同じネイビーとオレンジ */
+:root {
+  --bg: #F7F8FA; --surface: #FFFFFF; --fg: #1B2533; --muted: #5A6577; --line: #DDE2EA;
+  --navy: #0A2540; --accent: #E06100; --accent-soft: #FFF1E6; --on-accent: #FFFFFF;
+  --font-display: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "BIZ UDPGothic", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1520; --surface: #152031; --fg: #E6EBF2; --muted: #9AA6B8; --line: #26344A;
+  --navy: #9DB8E0; --accent: #FF8A33; --accent-soft: #3A2414; --on-accent: #0E1520; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E1520; --surface: #152031; --fg: #E6EBF2; --muted: #9AA6B8; --line: #26344A;
+  --navy: #9DB8E0; --accent: #FF8A33; --accent-soft: #3A2414; --on-accent: #0E1520; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.85;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 56px }
+h1, h2, h3 { font-family: var(--font-display); color: var(--navy); margin: 0; line-height: 1.4; text-wrap: balance }
+h1 { font-size: clamp(27px, 5vw, 40px); font-weight: 900 }
+h2 { font-size: clamp(21px, 3.4vw, 26px); font-weight: 700; padding-top: 14px; border-top: 2px solid var(--navy) }
+h3 { font-size: 17px; font-weight: 700 }
+p { margin: 0; max-width: 65ch }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px }
+section { display: grid; gap: 16px }
+a { color: var(--navy) }
+a:focus-visible, .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; color: var(--accent) }
+header { display: grid; gap: 18px }
+.by { color: var(--muted); font-size: 14px }
+.lead { display: grid; gap: 12px; font-size: 17px }
+.flow-box { overflow-x: auto; padding-bottom: 4px }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(64px, 1fr)); gap: 6px; min-width: 700px }
+.flow li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 6px 10px; display: grid; gap: 2px; justify-items: center; text-align: center; min-width: 0 }
+.flow .no { font-size: 13px; color: var(--muted) }
+.flow .nm { font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1.35; color: var(--navy) }
+.flow li.stop { border: 2px solid var(--accent) }
+.flow .gate { font-family: var(--font-display); font-weight: 900; font-size: 12px; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 0 8px }
+.flow .signal { font-size: 11px; font-weight: 700; color: var(--accent) }
+.legend { font-size: 13px; color: var(--muted) }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0 }
+.card ul { font-size: 15px }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr } }
+.group { display: grid; gap: 10px }
+.group ul { gap: 12px }
+.group strong { color: var(--navy) }
+.contact { display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center; background: var(--accent-soft); border-radius: 10px; padding: 20px }
+.qr { width: 168px; height: 168px; background: #FFFFFF; border-radius: 6px; padding: 6px; flex: none }
+.qr svg { width: 100%; height: 100%; display: block }
+.contact-text { display: grid; gap: 10px; min-width: 0 }
+.button { justify-self: start; display: inline-block; font-family: var(--font-display); font-weight: 700; text-decoration: none; color: var(--on-accent); background: var(--accent); border-radius: 6px; padding: 10px 20px }
+.url { font-family: var(--font-mono); font-size: 14px; overflow-wrap: anywhere; user-select: all }
+.hint { font-size: 13px; color: var(--muted) }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">AI-DDD / AI-Native Document Driven Development</p>
+    <h1>AI に開発を任せる前に、決めておくこと ── AI-DDD という進め方</h1>
+    <p class="by">株式会社iPLUS ONE 石井伸一</p>
+    <div class="lead"><p>AI はコードも文章も速く書きます。けれど、任せてみると「頼んでいないものができた」「前に決めたことを忘れている」「できたと言うのに、実際はできていない」ということが起きます。AI-DDD は、こうしたことを人の注意力ではなく、文書と仕組みで防ぐための進め方です。私たち自身が AI と開発する中で起きたミスを 1 つずつ記録し、直してきた結果をまとめています。</p></div>
+  </header>
+<section id="s1" aria-labelledby="s1-h"><h2 id="s1-h">AI に開発を任せると起きること</h2><p>私たちが AI と開発してきた中で、実際に起きたことです（改善の記録より）。</p>
+<ul>
+<li>要求を伝えている途中なのに、AI が判断や作業を先に始めた。</li>
+<li>段階を終えるたびに「進めてよいですか」と確認され、作業が止まった。</li>
+<li>要件の整理を飛ばして、いきなり作業の単位（Issue）を作った。</li>
+<li>判断してほしいことを一度に 3 つ以上並べられ、答えにくかった。</li>
+<li>作業を終えたのに、記録の状態を直し忘れ、現在地が古いままだった。</li>
+</ul>
+<p>どれも、AI の性能の問題というより、「何を、どの順で、どこまでやるか」が決まっていないことから起きていました。</p></section>
+<section id="s2" aria-labelledby="s2-h"><h2 id="s2-h">AI-DDD とは</h2><p>AI-DDD（AI-Native Document Driven Development）は、要件・決めたこと・進捗・運用手順を文書（docs）にまとめ、<strong>その文書を正本として</strong>、人と AI が同じ前提で開発を進める方法です。会話の中だけで決まったことは正本にしません。決まったことは、その場で文書に書きます。コードだけを変えて文書を変えない状態も残しません。</p></section>
+<section id="s3" aria-labelledby="s3-h"><h2 id="s3-h">文書から、作るものすべてを生み出す</h2><div class="flow-box"><ol class="flow" aria-label="10 の工程"><li class=""><span class="no">①</span><span class="nm">要求の整理</span><span class="signal">以上</span></li><li class=""><span class="no">②</span><span class="nm">要件抽出</span></li><li class=""><span class="no">③</span><span class="nm">調査</span></li><li class=""><span class="no">④</span><span class="nm">分析</span></li><li class="stop"><span class="no">⑤</span><span class="nm">要件定義</span><span class="gate" title="人が止めて判断する場所">A</span></li><li class=""><span class="no">⑥</span><span class="nm">設計</span></li><li class="stop"><span class="no">⑦</span><span class="nm">課題分割・Issue化</span><span class="gate" title="人が止めて判断する場所">B</span></li><li class=""><span class="no">⑧</span><span class="nm">製造</span></li><li class="stop"><span class="no">⑨</span><span class="nm">テスト</span><span class="gate" title="人が止めて判断する場所">C</span></li><li class=""><span class="no">⑩</span><span class="nm">結果反映</span></li></ol></div><p class="legend">A・B・C が、人が止めて判断する場所です。①で「以上」の合図を受けてから作り始めます。</p><p>AI-DDD では、AI に「作って」と頼む前に、何を作るかを文書で決めます。決まった文書があるので、AI はそこから成果物を次々に作れます。</p>
+<ul>
+<li>工程ごとに、作るものが決まっています。① 要求の一覧、⑤ 要件定義書、⑥ 設計書・テスト計画・運用仕様・利用者向けマニュアルの初版、⑦ 作業ごとの Issue と順番、⑧ プログラムと画面、⑨ テストの記録、⑩ マニュアル・運用手順書・商品説明・LP の仕上げ。</li>
+<li>それぞれに雛形があります。新しいプロジェクトは、雛形から最初の文書をそろえ、AI がルールを読む状態にしてから始めます。</li>
+<li>作るのはプログラムだけではありません。マニュアル・運用手順書・商品説明・LP も、要件と設計に食い違わないように作り続けます。マニュアルは設計の段階から作り始め、商品説明と LP は完成が近づいたら作ります。</li>
+<li>作ったものは、要件定義と照らし合わせて記録します。文書が変われば、作ったものも同じ作業の中で直します。</li>
+</ul>
+<p>この記事も、その一例です。広報の原稿を文書として 1 つ置き、ホームページ版・ブログ・note・SNS の投稿・問い合わせの QR コードは、すべてそこから作っています。原稿を直せば、出し先もまとめて作り直します。</p></section>
+<section id="s4" aria-labelledby="s4-h"><h2 id="s4-h">目的に合わせて、速さを選べる</h2><p>何のために作るかで、進め方を変えます。</p>
+<ul>
+<li>プロトタイプ、MVP の開発、要件定義のための調査・分析のように、早く形にすることが勝負の作業は「<strong>速さ優先</strong>」で進めます。話を聞き終えたら（合図「以上」）、AI は途中で止まらずに作り上げます。要件や設計は文書に短く書き、選ぶところは AI が選んで「仮に決めたこと」として並べます。人は最後に、できあがったものと仮に決めたことを、まとめて見ます。</li>
+<li>本番に出すものや、ルール・仕組みの変更は「<strong>通常</strong>」で進め、要件・設計・テストの 3 か所で人が判断します。</li>
+<li>速さ優先でも、「まって」でいつでも止められます。外への公開や、取り返しのつかない操作の前には、人に確かめます。</li>
+</ul></section>
+<section id="s5" aria-labelledby="s5-h"><h2 id="s5-h">進め方：話を聞き終えるまで作らない、止まるのは 3 か所だけ</h2><ul>
+<li>工程は 10 あります。① 要求の整理 → ② 要件抽出 → ③ 調査 → ④ 分析 → ⑤ 要件定義 → ⑥ 設計 → ⑦ 課題分割・Issue化 → ⑧ 製造 → ⑨ テスト → ⑩ 結果反映。</li>
+<li>要求を伝えている間、AI は記録・回答・質問だけをします。伝え終えたら、人が「以上」と合図します。そこから AI は作業を始めます。</li>
+<li>通常の進め方で、人が止めて判断するのは 3 か所だけです。<strong>A 要件の判断</strong>、<strong>B 設計と課題分割の確認</strong>、<strong>C テスト結果の確認</strong>。それ以外の場所で、AI は「進めてよいですか」と毎回聞きません。</li>
+<li>人が「まって」と言えば、AI はいつでも作業を止めて、要求の整理に戻ります。</li>
+<li>判断を求めるときは、1 つずつ、はい／いいえで答えられる形で聞きます。</li>
+</ul></section>
+<section id="s6" aria-labelledby="s6-h"><h2 id="s6-h">決まりを、仕組みで守らせる</h2><p>決まりを書いておくだけでは、AI は忘れます。そこで次のようにしています。</p>
+<ul>
+<li>AI が毎回最初に読むルールファイル（AGENTS.md）に、全プロジェクト共通の決まりを置く。Claude Code も Codex も同じファイルを読む。</li>
+<li>話の途中で AI がファイルを変えようとしたら、フック（AI の操作の前後に動く仕組み）が止める。</li>
+<li>作業のまとまりごとにコミットし、未コミットの変更が残っていたら知らせる。</li>
+<li>会話の圧縮や時間を空けた再開のあとも、現在地を書いた文書を読み直して取り戻す。</li>
+</ul></section>
+<section id="s7" aria-labelledby="s7-h"><h2 id="s7-h">ミスは記録して、仕組みで直す</h2><p>AI がミスをしたら、1 回でも記録します。そして「次に同じことが起きないよう、文書・ルール・仕組みのどこを直すか」まで決めて反映します。たとえば「話の途中で作り始める」ミスは、工程に「要求の整理」と合図「以上」を加え、フックで止めるところまで直しました。同じ種類のミスが 2 回続いたら、修正を重ねずに作業を止め、現在地を書いて新しいセッションで再開します。</p></section>
+<section id="s8" aria-labelledby="s8-h"><h2 id="s8-h">作った AI ではなく、別の AI に確かめさせる</h2><div class="cards"></div></section>
+<section id="s9" aria-labelledby="s9-h"><h2 id="s9-h">関係者に、いつも最新の姿が見える</h2><ul>
+<li>発注者のお客様にも、専門知識がなくても分かる言葉で開発状況を共有します。</li>
+<li>要件定義や画面などは、共有ページ（Claude のアーティファクト）で見せます。共有ページは、まず合意を取るための資料として使い、関係者が読み続ける資料、さらに「資料室」に並ぶ情報共有財産へと育てます。</li>
+<li>正本はあくまで文書で、共有ページはそれを表現したものです。文書を直したら、同じ作業の中で共有ページも直します。区切りごとに、文書より古くなった共有ページがないかを点検します。</li>
+</ul></section>
+<section id="s10" aria-labelledby="s10-h"><h2 id="s10-h">立場ごとに変わること</h2><ul>
+<li>AI に任せても、話の途中で作り始めたり、勝手に判断を進めたりしない。止まる場所が 3 つに決まっているので、毎回の確認に付き合わなくてよい。プロトタイプや MVP は速さ優先で最後まで作らせ、まとめて見ればよい。</li>
+<li>前に決めたことや現在地は文書にあるので、日を空けても、AI を切り替えても、同じ前提から再開できる。</li>
+</ul>
+<ul>
+<li>お客様の言葉をそのまま記録し、要件にした理由と確かめ方まで残すので、「言った・言わない」になりにくい。</li>
+<li>作ったものを要件と照らし合わせた記録が残るので、お客様に何ができたかを説明できる。</li>
+</ul>
+<ul>
+<li>進捗の文書が、止まる場所ごとと作業を閉じるたびに更新される。実装・自動テスト・人手の確認・本番の確認を混ぜずに書くので、「どこまで本当に終わったか」が分かる。</li>
+<li>課題が起きたら Issue にし、記録を残す。</li>
+</ul>
+<ul>
+<li>担当者が変わっても、AI が変わっても、プロジェクトの背景と現在地を文書から取り戻せる。開発の知識が人の頭の中だけに残らない。</li>
+<li>AI のミスを記録して仕組みで直すので、同じ失敗を繰り返しにくい。外部の AI に機密や個人情報をそのまま入れない決まりもある。</li>
+</ul></section>
+<section id="s11" aria-labelledby="s11-h"><h2 id="s11-h">事例：福祉の相談支援</h2><p>障害福祉の相談支援事業所の業務システムを、2026 年 6 月から AI と一緒に作りました。5 か月の間に要求は何度も大きく変わり、画面は 93 になりました。</p>
+<ul>
+<li>現場の仕事は、引き継ぎや手元の Excel からも始まることが分かり、業務の流れを基準に作り直しました。業務の流れは 10 の工程で確定しました。</li>
+<li>打ち合わせはその日のうちに記録にし、「まだ決めていないこと」を表にして、決まったものから作りました。</li>
+<li>AI の機能はいったん保留して画面を先に固め、上部メニューを 6 つから 5 つに絞り、利用者の登録は氏名だけで、基本情報は 1 画面でスクロールなしにしました。二重管理になっていた書類はなくしました。</li>
+<li>画面の台帳は実装から自動で作り、たどれない画面を 1 つずつ片づけています。</li>
+</ul>
+<p>詳しくは、事例の記事（note・ブログ）に書いています。</p><div class="contact"><div class="qr" role="img" aria-label="問い合わせフォームの QR コード"><svg xmlns="http://www.w3.org/2000/svg" width="296" height="296" class="segno"><title>問い合わせフォーム（https://iplusone.co.jp/contact）</title><g transform="scale(8)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0a2540" d="M4 4.5h7m4 0h1m2 0h2m1 0h2m3 0h7m-29 1h1m5 0h1m5 0h4m3 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h5m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h7m3 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-18 1h1m1 0h3m1 0h2m-18 1h1m2 0h1m1 0h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-27 1h2m1 0h2m4 0h1m3 0h4m1 0h1m3 0h1m1 0h5m-28 1h1m3 0h3m1 0h2m4 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h4m1 0h1m2 0h2m3 0h3m1 0h5m1 0h1m1 0h1m1 0h2m-28 1h3m1 0h6m1 0h1m1 0h1m1 0h2m5 0h1m1 0h1m2 0h1m-28 1h3m3 0h3m2 0h1m2 0h1m6 0h1m1 0h1m1 0h1m1 0h1m-29 1h1m1 0h1m3 0h2m2 0h1m4 0h1m4 0h1m3 0h1m3 0h1m-29 1h4m3 0h1m1 0h1m2 0h1m1 0h1m1 0h3m4 0h1m1 0h1m1 0h1m-28 1h7m3 0h2m2 0h2m1 0h1m2 0h2m1 0h1m3 0h2m-29 1h2m3 0h1m2 0h1m2 0h3m2 0h1m5 0h3m3 0h1m-27 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m2 0h4m1 0h1m-25 1h2m2 0h1m2 0h1m2 0h1m2 0h4m2 0h2m2 0h1m-28 1h2m4 0h1m2 0h2m2 0h3m1 0h1m2 0h6m1 0h2m-21 1h4m1 0h1m1 0h2m1 0h3m3 0h1m1 0h1m1 0h1m-29 1h7m4 0h3m1 0h6m1 0h1m1 0h1m2 0h2m-29 1h1m5 0h1m4 0h1m5 0h1m1 0h2m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m2 0h7m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h3m1 0h2m2 0h2m4 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h4m4 0h3m-29 1h1m5 0h1m1 0h1m2 0h8m1 0h4m1 0h1m1 0h2m-29 1h7m2 0h3m2 0h1m2 0h1m2 0h3m1 0h2m1 0h1"/></g></svg>
+</div><div class="contact-text"><a class="button" href="https://iplusone.co.jp/contact">問い合わせフォームを開く</a><p class="url">https://iplusone.co.jp/contact</p><p class="hint">スマートフォンでは QR コードを読み取ってください。</p></div></div></section>
+<section id="s12" aria-labelledby="s12-h"><h2 id="s12-h">実績</h2><p>AI-DDD は、机の上で考えた決まりではありません。実際の案件で、文書を正本にして開発する中から生まれ、今も実際の案件で使っています。お客様の名前と業務の中身は伏せ、分野だけを書きます。</p>
+<p>文書を正本にして開発し、その中から AI-DDD の決まりが生まれた案件です。</p>
+<ul>
+<li><strong>見積</strong>：共通の部分・業界ごとの部分・会社ごとの設定を、文書の段階で分けてから作りました。進捗には「どの広げ方を、どこまで進めたか」まで書きました。公開前の確認は、画面・操作・期待する結果を並べた表で行いました。</li>
+<li><strong>EC</strong>：GitHub の運用の決まり、課題の管理の決まり、運用手順書、リリース前のチェックリストを文書で持ちました。</li>
+<li><strong>予約</strong>：URL と画面の一覧を正本にし、操作マニュアルを中心に運用しました。</li>
+<li><strong>不動産</strong>：プロジェクトの決まりごとと文書の構成を書き出しました。PDF の読み取りを確かめるための検証シートを持ちました。</li>
+<li><strong>福祉の相談支援</strong>：受け取った原資料を残し、そこから要件を取り出しました。画面を作る前に、用語・状態・業務の流れを決めました。要件定義書・テーブル定義書・業務マニュアル・画面設計などを共有ページにし、入口の「資料室」に最新・記録・旧版の印を付けて並べました。あるとき、共有ページの要件定義書とテーブル定義書が文書より古いままになっているのを点検で見つけました。「文書を直したら共有ページも直す」という決まりがなかったためです。作り直したうえで、この決まりと点検の手順を AI-DDD 全体の定義に入れました。</li>
+<li><strong>CRM</strong>：進捗を、実装・自動テスト・人の確認・本番の確認に分けて書きました。運用マニュアルを早めに整えました。</li>
+</ul>
+<ul>
+<li><strong>法人向けのオンライン学習</strong>：AI が毎回読むルールと、話の途中の変更を止める仕組みを入れ、止まる場所で確認を取りながら、研修の設計と教材の本文を進めています。</li>
+<li><strong>プロジェクト管理</strong>：文書を正本にする独自のやり方で作られていた案件に、今の AI-DDD を入れ直しました。できているものから要件定義書を起こし、文書に正本・記録・旧版の印を付け、画面・URL・自動テストと文書を照らし合わせて食い違いをなくしました。開いていた課題は、コードで確かめて解決済みのものを閉じ、判断が要るものは残しました。</li>
+</ul></section>
+<section id="s13" aria-labelledby="s13-h"><h2 id="s13-h">発信者</h2><p>株式会社iPLUS ONE 石井伸一。AI-DDD の定義、テンプレート、決まりは、私たちが AI と開発する中で直し続けています。</p></section>
+<section id="s14" aria-labelledby="s14-h"><h2 id="s14-h">問い合わせ</h2><p>AI-DDD の導入や、AI と進める開発のご相談は、問い合わせフォームからお寄せください。</p>
+<ul>
+<li>問い合わせフォーム: <a href="https://iplusone.co.jp/contact">https://iplusone.co.jp/contact</a></li>
+</ul></section>
+  <footer>このページは、AI-DDD の広報の原稿（ai-ddd リポジトリの docs/pr/ai-ddd-pr-source.md）から作っています。実績では、お客様の名前と業務の中身を伏せています。</footer>
+</div>

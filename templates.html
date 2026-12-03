@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務フローとユースケース一覧の雛形 | AI-DDD</title>
+<meta name="description" content="要件定義で作る、業務フローとユースケース一覧の雛形">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="index.html">AI-<span>DDD</span></a><nav><a href="index.html">ホーム</a><a href="index.html#level-1">はじめて知る</a><a href="index.html#level-2">使ってみる</a><a href="index.html#level-3">深く使う・導入する</a></nav></div></header>
+<main>
+<span class="level">レベル 2：使ってみる</span><h1 class="page">業務フローとユースケース一覧の雛形</h1><p class="source">もとにした文書: docs/templates/business-flows-template.md</p><article><h2 id="業務フロー-業務の名前">業務フロー: [業務の名前]</h2>
+<blockquote><p>工程「② 要件抽出 〜 ④ 分析」で作り、「⑤ 要件定義」で要件と一緒に確定する雛形（lifecycle.md の「業務フローとユースケース一覧」）。プロジェクトでは <code>docs/requirements/business-flows.md</code> に置く。<br>書くのは<strong>現場の業務の流れ</strong>で、画面の流れではない。システムの外の工程（役所の決定、紙のやり取り、電話など）も書き、工程ごとにシステム化の対象かを決める。できたシステムの使い方の流れは、⑥ 設計の運用仕様に書く。<br>下の例は架空の業務（社内の備品の貸し出し）。使うときは置き換える。</p></blockquote>
+<ul><li>
+対応する要件定義: 要件定義
+</li><li>
+状態: 案 / 確定（YYYY-MM-DD、止まる場所 A）
+</li></ul>
+<h2 id="対象">対象</h2>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>業務</td><td>社内の備品（ノート PC・プロジェクター）の貸し出し</td></tr>
+<tr><td>始まり</td><td>社員が備品を借りたいと思ったとき</td></tr>
+<tr><td>終わり</td><td>備品が返却され、次に貸せる状態になったとき</td></tr>
+<tr><td>関わる人</td><td>社員（借りる人）、総務の担当、上長</td></tr>
+</tbody></table></div>
+<h2 id="業務フロー-必須">業務フロー（必須）</h2>
+<p>システム化: <strong>対象</strong>＝システムで行う／<strong>対象外</strong>＝システムの外で行う（理由を書く）／<strong>未決</strong>＝止まる場所 A で決める。</p>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>工程</th><th>担当</th><th>もとにするもの</th><th>できるもの</th><th>システム化</th><th>ユースケース</th></tr></thead><tbody>
+<tr><td>1</td><td>空いている備品を探す</td><td>社員</td><td>備品の一覧</td><td>借りたい備品と日程</td><td>対象</td><td>UC01</td></tr>
+<tr><td>2</td><td>貸し出しを申し込む</td><td>社員</td><td>借りたい備品と日程</td><td>申し込み</td><td>対象</td><td>UC02</td></tr>
+<tr><td>3</td><td>申し込みを承認する</td><td>上長</td><td>申し込み</td><td>承認済みの申し込み</td><td>未決（今は口頭。記録が要るかを A で決める）</td><td>—</td></tr>
+<tr><td>4</td><td>備品を手渡す</td><td>総務の担当</td><td>承認済みの申し込み</td><td>貸し出しの記録</td><td>対象（記録だけ。手渡しはシステムの外）</td><td>UC03</td></tr>
+<tr><td>5</td><td>返却を受け、状態を確かめる</td><td>総務の担当</td><td>貸し出しの記録、備品</td><td>返却の記録</td><td>対象</td><td>UC04</td></tr>
+<tr><td>6</td><td>壊れた備品を修理に出す</td><td>総務の担当</td><td>返却の記録</td><td>修理の依頼</td><td>対象外（年に数回で、業者へ電話で頼むため）</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="図-任意">図（任意）</h2>
+<p>書くときは Mermaid で書く（GitHub と共有ページで表示できる。画像だけにしない）。担当ごとの区切りは <code>subgraph id[&quot;名前&quot;]</code> で表す。</p>
+<pre><code>flowchart LR
+  subgraph emp[&quot;社員&quot;]
+    S1[&quot;1 空いている備品を探す&quot;] --&gt; S2[&quot;2 貸し出しを申し込む&quot;]
+  end
+  subgraph boss[&quot;上長&quot;]
+    B3[&quot;3 申し込みを承認する&quot;]
+  end
+  subgraph ga[&quot;総務の担当&quot;]
+    G4[&quot;4 備品を手渡す&quot;] --&gt; G5[&quot;5 返却を受け、状態を確かめる&quot;] --&gt; G6[&quot;6 壊れた備品を修理に出す&quot;]
+  end
+  S2 --&gt; B3 --&gt; G4</code></pre>
+<h2 id="まだ決めていないこと">まだ決めていないこと</h2>
+<div class="table-wrap"><table><thead><tr><th>工程</th><th>決めること</th><th>誰に確認するか</th><th>決まらないと何が止まるか</th></tr></thead><tbody>
+<tr><td>3</td><td>承認をシステムで記録するか</td><td>総務の責任者</td><td>UC の数と、申し込みの画面</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="ユースケース一覧-システムの名前">ユースケース一覧: [システムの名前]</h2>
+<blockquote><p>工程「⑤ 要件定義」で必ず作る雛形（lifecycle.md の「業務フローとユースケース一覧」）。プロジェクトでは <code>docs/requirements/use-cases.md</code> に置く。<br><a href="templates.html">業務フロー</a>のうち、システム化の対象の工程を「誰が（アクター）、システムで何をするか」に言い換える。業務フローの工程（No.）と要件（REQ）に対応させると、資料室の区分「業務フローと機能の対応」になる。<br>業務をシステム化しないプロジェクトは、このファイルを作らず、要件定義に「ユースケース一覧: 対象外（理由）」と書く。<br>下の例は架空の業務（社内の備品の貸し出し）。使うときは置き換える。</p></blockquote>
+<ul><li>
+対応する業務フロー: <a href="templates.html">業務フロー</a>
+</li><li>
+状態: 案 / 確定（YYYY-MM-DD、止まる場所 A）
+</li></ul>
+<h2 id="アクター一覧-必須">アクター一覧（必須）</h2>
+<p>人だけでなく、つながる外部のシステムも書く。</p>
+<div class="table-wrap"><table><thead><tr><th>アクター</th><th>説明</th></tr></thead><tbody>
+<tr><td>社員</td><td>備品を借りる人</td></tr>
+<tr><td>総務の担当</td><td>備品を手渡し、返却を受ける人</td></tr>
+</tbody></table></div>
+<h2 id="ユースケース一覧-必須">ユースケース一覧（必須）</h2>
+<p>ユースケース名は「〜する」の形にする。状態: 未実装／実装済み／廃止（廃止は行を消さず、理由と日付を書く）。</p>
+<div class="table-wrap"><table><thead><tr><th>UC 番号</th><th>ユースケース名</th><th>主アクター</th><th>業務フローの工程</th><th>関係する要件</th><th>状態</th></tr></thead><tbody>
+<tr><td>UC01</td><td>空いている備品を探す</td><td>社員</td><td>1</td><td>REQ-001</td><td>未実装</td></tr>
+<tr><td>UC02</td><td>貸し出しを申し込む</td><td>社員</td><td>2</td><td>REQ-002</td><td>未実装</td></tr>
+<tr><td>UC03</td><td>貸し出しを記録する</td><td>総務の担当</td><td>4</td><td>REQ-003</td><td>未実装</td></tr>
+<tr><td>UC04</td><td>返却を記録する</td><td>総務の担当</td><td>5</td><td>REQ-003</td><td>未実装</td></tr>
+</tbody></table></div>
+<h2 id="ユースケース図-任意">ユースケース図（任意）</h2>
+<p>書くときは Mermaid で書く。Mermaid にはユースケース図の専用の書き方がないので、<code>flowchart LR</code> でアクターを左に、ユースケースを丸い箱（<code>([...])</code>）で右に並べ、システムの範囲を <code>subgraph</code> で囲む。</p>
+<pre><code>flowchart LR
+  A1[&quot;社員&quot;]
+  A2[&quot;総務の担当&quot;]
+  subgraph sys[&quot;備品の貸し出しシステム&quot;]
+    U1([&quot;UC01 空いている備品を探す&quot;])
+    U2([&quot;UC02 貸し出しを申し込む&quot;])
+    U3([&quot;UC03 貸し出しを記録する&quot;])
+    U4([&quot;UC04 返却を記録する&quot;])
+  end
+  A1 --- U1
+  A1 --- U2
+  A2 --- U3
+  A2 --- U4</code></pre>
+<h2 id="ユースケースの詳細-任意">ユースケースの詳細（任意）</h2>
+<p>流れが込み入ったユースケースだけ書く。</p>
+<h3 id="uc02-貸し出しを申し込む">UC02 貸し出しを申し込む</h3>
+<ul><li>
+事前条件: 社員がログインしている。UC01 で借りたい備品と日程を選んだ
+</li><li>
+主な流れ: 1. 備品と日程を確かめる 2. 使う目的を書く 3. 申し込む 4. 申し込みを受けたことが表示される
+</li><li>
+例外の流れ: 申し込む間にほかの人が同じ日程で申し込んでいたら、空いている別の日程を示す
+</li></ul></article><section class="next"><h2>次に読むもの</h2><p><a href="requirements.html">AI-DDD 要件定義</a>（レベル 3：深く使う・導入する）<br><span class="source">AI-DDD の背景・目的・範囲と、満たすと決めたこと</span></p></section>
+</main>
+<footer>AI-DDD（AI-Native Document Driven Development）。このサイトは AI-DDD の正本（docs）から作っています。</footer>
+</body>
+</html>
