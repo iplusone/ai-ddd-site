@@ -10,7 +10,7 @@
 <body>
 <header class="site"><div class="in"><a class="brand" href="index.html">AI-<span>DDD</span></a><nav><a href="index.html">ホーム</a><a href="index.html#level-1">はじめて知る</a><a href="index.html#level-2">使ってみる</a><a href="index.html#level-3">深く使う・導入する</a></nav></div></header>
 <main>
-<span class="level">レベル 1：はじめて知る</span><h1 class="page">AI-DDD 概要（開発の流れで説明）</h1><p class="source">もとにした文書: docs/ai-ddd-for-everyone.md</p><article><blockquote><p>AI-DDDは、要件・決定・進捗・運用手順を最新の文書にまとめ、人とAIが同じ前提で開発を進めるための仕組みです。</p></blockquote>
+<span class="level">レベル 1：はじめて知る</span><h1 class="page">AI-DDD 概要（開発の流れで説明）</h1><p class="source">もとにした文書: docs/ai-ddd-for-everyone.md</p><article><blockquote><p>AI-DDDは、要件・決定・進捗・運用手順を最新の文書にまとめ、人とAIが同じ前提で開発を進めるための仕組みです。<br>この資料の前に、AIがそもそもどういう性質を持つか（得意なこと・苦手なこと・間違え方）を<a href="ai-characteristics.html">AI の特徴 — AI-DDD の前に知っておくこと</a>で読んでおくと、AI-DDDの決まりがなぜあるのかが分かりやすくなります。</p></blockquote>
 <h2 id="1-ai-dddとは">1. AI-DDDとは</h2>
 <p>AI-DDD（AI-Native Document Driven Development）は、AIを使ってただ速くコードを書くための方法ではありません。プロジェクトを進めるために必要な情報を文書に残し、<strong>人とAIが同じ前提で、要件確認から実装・テスト・運用までを進める方法</strong>です。</p>
 <p>AI-DDDで文書化するのは、たとえば次の情報です。</p>
@@ -32,7 +32,7 @@
 <p>AI-DDDでは、開発の最初に、議事録・録音・既存資料・現場の説明などから要件を整理します。</p>
 <p>AIが背景・目的・機能・制約・未決事項を抽出し、人が内容の正しさと優先順位を決定します。こうして確定した要件が、その後の設計、Issue分割、実装、テストの出発点になります。</p>
 <h2 id="3-なぜ必要なのか">3. なぜ必要なのか</h2>
-<p>AIは文章やコードを素早く作れますが、前提が曖昧だったり古かったりすると、もっともらしい間違いをすることがあります。また、プロジェクトが進むほど「なぜこの仕様になったのか」「何が完了しているのか」が分からなくなりがちです。</p>
+<p>AIは文章やコードを素早く作れますが、前提が曖昧だったり古かったりすると、もっともらしい間違いをすることがあります（AIのほかの性質は<a href="ai-characteristics.html">AI の特徴</a>にまとめています）。また、プロジェクトが進むほど「なぜこの仕様になったのか」「何が完了しているのか」が分からなくなりがちです。</p>
 <p>AI-DDDは、次の状態を目指します。</p>
 <ul><li>
 人が変わっても、プロジェクトの背景と現在地を理解できる
